@@ -1,0 +1,586 @@
+body {
+    width: 320px;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    background: #121212;
+    color: #ffffff;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #2a2a30;
+    padding-bottom: 6px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h3 {
+    font-size: 13px;
+    margin: 0;
+    color: #fe2c55;
+}
+
+#estTimeBadge {
+    display: none;
+    font-size: 10px;
+    background: #1e1e24;
+    border: 1px dashed #00ffcc;
+    color: #00ffcc;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#uploadBtn {
+    background-color: #fe2c55;
+    color: white;
+    border: none;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0;
+    width: auto;
+}
+
+#uploadBtn:hover {
+    background-color: #e02447;
+}
+
+/* Mode switcher tabs */
+.mode-selector {
+    display: flex;
+    background: #1e1e24;
+    border: 1px solid #2a2a30;
+    border-radius: 6px;
+    padding: 2px;
+    margin-bottom: 8px;
+    gap: 4px;
+}
+
+.mode-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #a0a0ab;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.mode-tab.active {
+    background: #2a2a30;
+    color: #00ffcc;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.row-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+
+.col {
+    flex: 1;
+    background: #1e1e24;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #2a2a30;
+    text-align: center;
+}
+
+.file-upload-btn {
+    display: inline-block;
+    background: #2a2a30;
+    color: #fff;
+    padding: 6px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #444;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-upload-btn:hover {
+    background: #3a3a44;
+}
+
+.file-upload-btn.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+input[type="number"],
+input[type="time"] {
+    width: 100%;
+    font-size: 11px;
+    color: #fff;
+    background: #121212;
+    border: 1px solid #333;
+    padding: 6px 5px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* Toggle switch row */
+.setting-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e1e24;
+    border: 1px solid #2a2a30;
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.setting-toggle-text {
+    font-size: 10.5px;
+    color: #d4d4dc;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 32px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #3a3a44;
+    border-radius: 18px;
+    transition: background-color 0.2s;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 12px;
+    width: 12px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: #00ffcc;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(14px);
+    background-color: #121212;
+}
+
+/* Guide panel */
+#guidePanel {
+    background: #18181c;
+    border: 1px solid #2a2a30;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+    font-size: 10px;
+    color: #a0a0ab;
+    line-height: 1.4;
+}
+
+#guidePanel b {
+    color: #00ffcc;
+}
+
+/* Schedule section and slot cards */
+#scheduleSection {
+    display: none;
+    margin-bottom: 8px;
+}
+
+.side-panel-hint {
+    background: #1a1e22;
+    border-left: 3px solid #00ffcc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    font-size: 10px;
+    color: #c0c0cb;
+    line-height: 1.35;
+}
+
+.side-panel-hint b {
+    color: #00ffcc;
+}
+
+.slot-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.slot-card {
+    background: #1e1e24;
+    border: 1px solid #2a2a30;
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+}
+
+.slot-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+}
+
+.slot-label {
+    font-size: 9px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.slot-time {
+    padding: 4px 2px !important;
+    font-size: 11px !important;
+}
+
+.slot-count {
+    width: 50px !important;
+    padding: 4px 2px !important;
+    font-size: 11px !important;
+}
+
+.slot-delay {
+    width: 55px !important;
+    padding: 4px 2px !important;
+    font-size: 11px !important;
+}
+
+.slot-delete-btn {
+    background: transparent;
+    border: none;
+    color: #fe2c55;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin-left: auto;
+    align-self: center;
+}
+
+.slot-delete-btn:hover {
+    background: rgba(254, 44, 85, 0.2);
+}
+
+.schedule-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.add-slot-btn {
+    background: #2a2a30;
+    color: #00ffcc;
+    border: 1px dashed #00ffcc;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.add-slot-btn:hover {
+    background: rgba(0, 255, 204, 0.15);
+}
+
+.schedule-summary-badge {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #1e1e24;
+    border: 1px solid #333;
+    color: #00ffcc;
+    white-space: nowrap;
+}
+
+.schedule-summary-badge.mismatch {
+    border-color: #fe2c55;
+    color: #fe2c55;
+    background: #281418;
+}
+
+/* Scheduled countdown panel */
+#scheduleProgressPanel {
+    display: none;
+    border: 2px dashed #00ffcc;
+    background: #142022;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.schedule-timer-title {
+    font-size: 11px;
+    color: #00ffcc;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.schedule-timer-clock {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+    font-family: monospace;
+    margin: 6px 0;
+    letter-spacing: 1px;
+}
+
+.schedule-controls-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.skip-slot-btn {
+    background-color: #2a2a30;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.skip-slot-btn:hover {
+    background-color: #00ffcc;
+    color: #121212;
+}
+
+.cancel-schedule-btn {
+    background-color: #2a2a30;
+    color: #fe2c55;
+    border: 1px solid #fe2c55;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cancel-schedule-btn:hover {
+    background-color: #fe2c55;
+    color: #ffffff;
+}
+
+#progressPanel {
+    display: none;
+    margin-top: 8px;
+    border-top: 1px solid #2a2a30;
+    padding-top: 8px;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    margin-bottom: 6px;
+    background: #1e1e24;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid #2a2a30;
+}
+
+.progress-bar-container {
+    background: #333;
+    border-radius: 3px;
+    height: 6px;
+    width: 100%;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background: #00ffcc;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.workflow-box {
+    border: 1px solid #3a3a44;
+    background: #18181c;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.steps-list {
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #777;
+}
+
+.step-item.active {
+    color: #fff;
+    font-weight: bold;
+}
+
+.step-item.done {
+    color: #00ffcc;
+}
+
+.step-icon {
+    width: 14px;
+    text-align: center;
+    font-size: 10px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.spinning {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    color: #fe2c55;
+}
+
+#delayPanel {
+    display: none;
+    border: 2px dashed #fe2c55;
+    background: #1e161a;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.delay-title {
+    font-size: 10px;
+    color: #a0a0ab;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.delay-timer {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fe2c55;
+}
+
+.skip-delay-btn {
+    margin-top: 8px;
+    background-color: #2a2a30;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.skip-delay-btn:hover {
+    background-color: #00ffcc;
+    color: #121212;
+}
+
+#thankYouPanel {
+    display: none;
+    text-align: center;
+    padding: 25px 10px;
+    background: #1e1e24;
+    border-radius: 6px;
+    border: 1px solid #2a2a30;
+    margin-top: 10px;
+}
+
+#thankYouPanel h4 {
+    color: #00ffcc;
+    font-size: 14px;
+    margin: 0 0 6px 0;
+}
+
+#thankYouPanel p {
+    font-size: 11px;
+    color: #a0a0ab;
+    margin: 0;
+    line-height: 1.4;
+}
+
+#status {
+    font-size: 11px;
+    margin-top: 4px;
+    color: #00ffcc;
+    word-break: break-all;
+}

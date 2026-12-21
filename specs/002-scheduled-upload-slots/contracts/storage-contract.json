@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TikTokAutoUploadScheduleStorageContract",
+  "description": "Schema for persisting schedule slot configurations in chrome.storage.local",
+  "type": "object",
+  "properties": {
+    "tiktok_auto_upload_schedule_slots": {
+      "type": "array",
+      "description": "List of configured schedule slots",
+      "items": {
+        "type": "object",
+        "required": ["id", "startTime", "videoCount", "intervalDelayMinutes"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the slot"
+          },
+          "startTime": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$",
+            "description": "24-hour format HH:MM target time"
+          },
+          "videoCount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of videos allocated to this slot"
+          },
+          "intervalDelayMinutes": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Delay duration between videos within this slot in minutes"
+          }
+        }
+      }
+    }
+  },
+  "required": ["tiktok_auto_upload_schedule_slots"]
+}
+

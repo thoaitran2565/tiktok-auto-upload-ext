@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TikTok Auto Upload</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="header-container" id="headerContainer">
+        <h3>TikTok Auto Upload</h3>
+        <div class="header-left">
+            <span id="estTimeBadge">Dự kiến: --:--</span>
+            <button id="uploadBtn">Start</button>
+        </div>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div id="modeSelector" class="mode-selector">
+        <button type="button" id="tabImmediate" class="mode-tab active">⚡ Đăng ngay</button>
+        <button type="button" id="tabScheduled" class="mode-tab">⏰ Hẹn giờ</button>
+    </div>
+
+    <!-- Khu vực chọn file video dùng chung -->
+    <div class="row-container" id="rowFileInput">
+        <div class="col" style="flex: 2;">
+            <label for="videoFile" class="file-upload-btn" id="fileLabel">Choose Files</label>
+            <input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg" multiple>
+        </div>
+        <div class="col" id="delayCol" style="flex: 1; max-width: 90px;">
+            <input type="number" id="delayMinutes" value="5" min="0" step="0.5" title="Thời gian chờ (phút)">
+        </div>
+    </div>
+
+    <!-- Công tắc tự bật cửa sổ ở Bước 4 rồi thu nhỏ lại -->
+    <label class="setting-toggle-row" id="autoRestoreRow" for="autoRestoreStep4Toggle" title="Nếu cửa sổ đang Minimize, tự bật lên lúc nhập hashtag (Bước 4) rồi tự Minimize lại">
+        <span class="setting-toggle-text">🪟 Tự bật cửa sổ ở Bước 4 rồi Minimize</span>
+        <span class="toggle-switch">
+            <input type="checkbox" id="autoRestoreStep4Toggle" checked>
+            <span class="toggle-slider"></span>
+        </span>
+    </label>
+
+    <!-- Hướng dẫn sử dụng cho chế độ Đăng ngay -->
+    <div id="guidePanel">
+        <b>Hướng dẫn sử dụng:</b><br>
+        1. Mở trang <b>TikTok Studio Upload</b> trên trình duyệt.<br>
+        2. Bấm <b>Choose Files</b> để chọn một hoặc nhiều video từ máy tính.<br>
+        3. Nhập thời gian <b>Delay (phút)</b> chờ giữa các lần đăng.<br>
+        4. Bấm <b>Start</b> để bắt đầu tự động hóa tiến trình.
+    </div>
+
+    <!-- Khung cấu hình hẹn giờ (Schedule Section) -->
+    <div id="scheduleSection">
+        <div class="side-panel-hint" id="sidePanelHint">
+            💡 <b>Mẹo chạy ổn định:</b> Hãy mở tiện ích ở dạng <b>Side Panel</b> để lịch hẹn không bị ngắt quãng khi
+            thao tác trên tab khác.
+        </div>
+
+        <div class="slot-list-container" id="slotListContainer">
+            <!-- Render động các slot cards từ popup.js -->
+        </div>
+
+        <div class="schedule-actions-row">
+            <button type="button" id="addSlotBtn" class="add-slot-btn">＋ Thêm khung giờ</button>
+            <div id="scheduleSummaryBadge" class="schedule-summary-badge">Đã cấu hình: 0/0 video</div>
+        </div>
+    </div>
+
+    <!-- Bảng đếm ngược lịch trình hẹn giờ -->
+    <div id="scheduleProgressPanel">
+        <div class="schedule-timer-title" id="currentSlotTitle">Đang chờ khung giờ 12:00 (5 video)</div>
+        <div class="schedule-timer-clock" id="nextSlotCountdown">00:00:00</div>
+        <div class="schedule-controls-row">
+            <button type="button" id="skipToSlotBtn" class="skip-slot-btn">⚡ Đăng ngay slot này</button>
+            <button type="button" id="cancelScheduleBtn" class="cancel-schedule-btn">■ Hủy lịch</button>
+        </div>
+    </div>
+
+    <!-- Bảng hiển thị tiến trình tải lên video -->
+    <div id="progressPanel">
+        <div class="stats-row">
+            <span id="videoCountText">Đã đăng: 0/0</span>
+            <span id="percentText">0%</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="workflow-box" id="workflowBox">
+            <div class="steps-list" id="stepsList">
+                <div class="step-item" id="step-0"><span class="step-icon">○</span><span>Bước 0: Đợi trang upload sẵn
+                        sàng</span></div>
+                <div class="step-item" id="step-1"><span class="step-icon">○</span><span>Bước 1: Giải mã tệp
+                        video</span></div>
+                <div class="step-item" id="step-2"><span class="step-icon">○</span><span>Bước 2: Kéo thả file vào
+                        khung</span></div>
+                <div class="step-item" id="step-3"><span class="step-icon">○</span><span>Bước 3: Chờ video tải lên hoàn
+                        tất</span></div>
+                <div class="step-item" id="step-4"><span class="step-icon">○</span><span>Bước 4: Nhập mô tả &amp;
+                        Hashtag</span></div>
+                <div class="step-item" id="step-5"><span class="step-icon">○</span><span>Bước 5: Chờ và bấm nút
+                        Đăng</span></div>
+                <div class="step-item" id="step-6"><span class="step-icon">○</span><span>Bước 6: Xác nhận popup Đăng
+                        ngay</span></div>
+                <div class="step-item" id="step-7"><span class="step-icon">○</span><span>Bước 7: Chờ chuyển sang trang
+                        Nội dung</span></div>
+                <div class="step-item" id="step-8"><span class="step-icon">○</span><span>Bước 8: Bấm nút Tải lên (Quay
+                        lại)</span></div>
+                <div class="step-item" id="step-9"><span class="step-icon">○</span><span>Bước 9: Xác nhận về lại trang
+                        Upload</span></div>
+            </div>
+            <div class="progress-bar-container" style="margin-bottom: 0;">
+                <div class="progress-bar-fill" id="stepProgressBarFill" style="background: #fe2c55;"></div>
+            </div>
+        </div>
+
+        <!-- Delay countdown panel giữa các video -->
+        <div id="delayPanel">
+            <div class="delay-title">Đang chờ để đăng video tiếp theo</div>
+            <div class="delay-timer" id="delayTimerText">05:00</div>
+            <button type="button" id="skipDelayBtn" class="skip-delay-btn">⚡ Đăng ngay (Bỏ qua chờ)</button>
+        </div>
+    </div>
+
+    <!-- Màn hình cảm ơn khi kết thúc -->
+    <div id="popupThankYou" style="display: none;"></div>
+
+    <div id="status"></div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+
+</html>

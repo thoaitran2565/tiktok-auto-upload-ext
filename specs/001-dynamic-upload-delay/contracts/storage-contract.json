@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ChromeStorageSchema",
+  "description": "Schema for keys stored in chrome.storage.local for TikTok Studio Auto Uploader",
+  "type": "object",
+  "properties": {
+    "tiktok_auto_upload_delay_minutes": {
+      "description": "Configured delay between video uploads in minutes",
+      "type": "number",
+      "minimum": 0,
+      "default": 5
+    }
+  },
+  "additionalProperties": true
+}
+
